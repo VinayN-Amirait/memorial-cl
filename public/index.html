@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Loving Memory</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#f6f2ec;--card:#fffdf9;--ink:#2b2622;--mute:#7a6f64;--line:#e4dccf;--acc:#8f6f4e;--accink:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1a17;--card:#26221e;--ink:#f1ebe2;--mute:#a89d90;--line:#3a342d;--acc:#c9a77e;--accink:#1d1a17}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.1;margin:0}a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;flex-wrap:wrap}
+header b{font:italic 22px "Cormorant Garamond",Georgia,serif;font-weight:400}nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;color:var(--mute)}nav a.on,nav a:hover{background:var(--card);color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.hero{display:grid;gap:32px;padding:56px 0 40px;align-items:center}@media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr;padding:80px 0 56px}}
+.hero h1{font-size:clamp(46px,9vw,92px)}.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--acc);margin-bottom:14px}
+.years{font:italic 26px "Cormorant Garamond",Georgia,serif;color:var(--mute);margin:10px 0 22px}
+.portrait{aspect-ratio:4/5;border-radius:200px 200px 8px 8px;background:linear-gradient(160deg,#d9cbb6,#b9a287 60%,#8f6f4e);overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.btn{display:inline-block;border:1px solid var(--acc);background:var(--acc);color:var(--accink);padding:11px 22px;border-radius:99px;font:500 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.o{background:none;color:var(--ink);border-color:var(--line)}.btn.s{padding:6px 14px;font-size:13px}.btn:disabled{opacity:.5}.row{display:flex;gap:10px;flex-wrap:wrap}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:40px}
+.card,.mem,details{background:var(--card);border:1px solid var(--line);border-radius:10px}.card{padding:20px}.card h3{font-size:26px;margin-bottom:6px}.card p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.mem{overflow:hidden;break-inside:avoid;margin-bottom:16px}.mem .t{padding:16px 18px}.mem img,.mem video{width:100%;display:block}.meta,.mem small{color:var(--mute);font-size:13px}.mem p{white-space:pre-wrap;margin:6px 0}
+.masonry{columns:2 260px;column-gap:16px;margin-top:24px}h2.sec{font-size:clamp(34px,6vw,52px);padding-top:44px}.lead{color:var(--mute);max-width:560px}
+label{display:block;font-size:14px;margin:18px 0 6px}input[type=text],input[type=password],textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}textarea{min-height:150px;resize:vertical}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.opt{display:block;margin:0;cursor:pointer}.opt input{position:absolute;opacity:0}
+.opt div{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:14px;height:100%}.opt input:checked+div{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}.opt b{display:block}.opt span{font-size:13px;color:var(--mute)}
+.note{background:var(--card);border-left:3px solid var(--acc);padding:12px 16px;border-radius:4px;font-size:14px;color:var(--mute);margin:20px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0}.tabs button{border:1px solid var(--line);background:none;color:var(--ink);padding:7px 14px;border-radius:99px;cursor:pointer;font:14px Inter,sans-serif}.tabs button.on{background:var(--ink);color:var(--bg)}
+details{padding:14px 18px;margin-bottom:12px}summary{cursor:pointer;font:22px "Cormorant Garamond",Georgia,serif}details p{white-space:pre-wrap}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs img,.thumbs video{max-width:100%;max-height:340px;border-radius:6px}#qr{background:#fff;padding:14px;display:inline-block;border-radius:8px;margin:16px 0}.hp{position:absolute;left:-9999px}
+footer{text-align:center;color:var(--mute);font:italic 20px "Cormorant Garamond",Georgia,serif;padding:40px 20px}
+</style></head><body>
+<header><b id="hn"></b><nav id="nav"></nav></header><main id="app"></main><footer>Forever loved. Forever remembered.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script type="module">
+import {upload} from 'https://esm.sh/@vercel/blob@3.0.0/client';
+// ---- Edit these details ----
+const CFG={name:"His Full Name",years:"1960 – 2026",line:"A life lived with warmth, humour and quiet generosity.",wife:"His Wife",kids:["First Child","Second Child"]};
+const KINDS={public:["Share publicly","Appears on the memorial page once the family approves it."],family:["Family only","Private. Seen only by the family, never shown publicly."],wife:["Letter to "+CFG.wife,"Private. For her to open whenever she is ready."],c0:["Letter to "+CFG.kids[0],"Private. For them to read in the future."],c1:["Letter to "+CFG.kids[1],"Private. For them to read in the future."]};
+const TABS={inbox:"To review",family:"Family only",wife:"Wife’s letters",c0:"Letters: "+CFG.kids[0],c1:"Letters: "+CFG.kids[1],approved:"Published",archive:"Archive & QR"};
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const route=()=>(location.hash||"#home").slice(1),when=t=>new Date(t).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+let tok=sessionStorage.getItem("tok")||"",role="",items=[],tab="inbox";
+const api=async(u,o={})=>{const r=await fetch(u,{...o,headers:{"Content-Type":"application/json",...(tok?{Authorization:"Bearer "+tok}:{}),...o.headers}});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||"Something went wrong."),{status:r.status});return j};
+const murl=(m,id,k)=>`/api/media?p=${encodeURIComponent(m.p)}&t=${id}${k?"&k="+encodeURIComponent(tok):""}`;
+const media=(l,id,k)=>(l||[]).map(m=>/^video/.test(m.type)?`<video controls preload="metadata" src="${murl(m,id,k)}"></video>`:`<img loading="lazy" alt="" src="${murl(m,id,k)}">`).join("");
+function shell(){$("#hn").textContent=CFG.name;document.title="In Loving Memory of "+CFG.name;$("#nav").innerHTML=[["home","Home"],["memories","Memories"],["share","Share a memory"],["family","Family"]].map(([h,l])=>`<a href="#${h}" class="${route()===h?"on":""}">${l}</a>`).join("")}
+async function render(){shell();const r=route(),a=$("#app");
+ if(r==="memories"){a.innerHTML=`<h2 class="sec">Memories</h2><p class="lead">Shared with love by family and friends.</p><p class="meta">Loading…</p>`;try{const l=await api("/api/public");a.innerHTML=`<h2 class="sec">Memories</h2><p class="lead">Shared with love by family and friends.</p>`+(l.length?`<div class="masonry">${l.map(m=>`<article class="mem">${media(m.media,m.id)}<div class="t"><p>${esc(m.text)}</p><small>${esc(m.name||"A friend")} · ${when(m.at)}</small></div></article>`).join("")}</div>`:`<div class="note">No memories have been shared yet. <a href="#share">Be the first.</a></div>`)}catch(e){a.innerHTML+=`<div class="note">${esc(e.message)}</div>`}}
+ else if(r==="share"){a.innerHTML=form();bind()}
+ else if(r==="family")await family();
+ else{a.innerHTML=`<section class="hero"><div><div class="eyebrow">In loving memory</div><h1>${esc(CFG.name)}</h1><div class="years">${esc(CFG.years)}</div><p class="lead">${esc(CFG.line)} This is a place to gather the stories, photographs and words that carry him forward.</p><div class="row"><a class="btn" href="#share">Share a memory</a><a class="btn o" href="#memories">Read memories</a></div></div><div class="portrait"><img src="/portrait.jpg" alt="" onerror="this.remove()"></div></section>
+<div class="cards"><div class="card"><h3>For everyone</h3><p>Photographs, videos and stories shared publicly, so others can read and smile.</p><a class="btn s o" href="#memories">Visit the gallery</a></div><div class="card"><h3>For the family</h3><p>Private memories that go only to his family and are never displayed.</p><a class="btn s o" href="#share">Share privately</a></div><div class="card"><h3>For the future</h3><p>Letters to his wife and children, saved to be opened when the time is right.</p><a class="btn s o" href="#share">Write a letter</a></div></div>`}}
+const form=()=>`<h2 class="sec">Share a memory</h2><p class="lead">It takes a minute. No account needed. Choose who it is for first.</p><form id="f"><label>Who should see this?</label><div class="opts">${Object.entries(KINDS).map(([k,[t,d]],i)=>`<label class="opt"><input type="radio" name="kind" value="${k}" ${i?"":"checked"}><div><b>${esc(t)}</b><span>${esc(d)}</span></div></label>`).join("")}</div>
+<div id="op" hidden><label for="o">When should this be opened?</label><input type="text" id="o" placeholder="e.g. 18th birthday, wedding day, age 30, graduation"></div>
+<label for="n">Your name</label><input type="text" id="n" placeholder="So they know it was you"><label for="t">Your story or letter</label><textarea id="t" placeholder="A memory, a lesson, something you wish you had said…"></textarea>
+<label for="p">Photographs or videos (optional)</label><input type="file" id="p" accept="image/*,video/*" multiple><input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="meta" id="st"></p><button class="btn" id="go">Send with love</button></form>`;
+function bind(){const f=$("#f");f.onchange=()=>{$("#op").hidden=!/^c\d$/.test(f.kind.value)};
+ f.onsubmit=async e=>{e.preventDefault();const st=$("#st"),text=$("#t").value.trim(),files=[...$("#p").files];if(!text&&!files.length){st.textContent="Please add a few words or a photo.";return}
+  $("#go").disabled=true;try{const ms=[];let i=0;for(const x of files){st.textContent=`Uploading ${++i} of ${files.length}…`;const b=await upload(`media/${crypto.randomUUID()}/${x.name.replace(/[^\w.-]/g,"_")}`,x,{access:"private",handleUploadUrl:"/api/upload",multipart:x.size>20e6});ms.push({p:b.pathname,type:x.type})}
+   st.textContent="Sending…";await api("/api/submit",{method:"POST",body:JSON.stringify({kind:f.kind.value,name:$("#n").value,text,opens:$("#o").value,media:ms,hp:$("#hp").value})});
+   $("#app").innerHTML=`<h2 class="sec">Thank you</h2><p class="lead">${f.kind.value==="public"?"Your memory will appear once the family has read and approved it.":"Your message has been kept privately for the family."}</p><div class="row" style="margin-top:20px"><a class="btn" href="#home">Back home</a></div>`}catch(err){st.textContent=err.message;$("#go").disabled=false}}}
+async function family(){const a=$("#app");
+ if(!tok){a.innerHTML=`<h2 class="sec">Family</h2><p class="lead">Enter the private code the family shared with you.</p><form id="lf"><label for="c">Access code</label><input type="password" id="c" autocomplete="current-password"><p class="meta" id="st"></p><button class="btn">Open</button></form>`;
+  $("#lf").onsubmit=async e=>{e.preventDefault();try{tok=(await api("/api/family",{method:"POST",body:JSON.stringify({action:"login",code:$("#c").value})})).token;sessionStorage.setItem("tok",tok);render()}catch(x){$("#st").textContent=x.message}};return}
+ try{const j=await api("/api/family");role=j.role;items=j.items}catch(e){if(e.status===401){tok="";sessionStorage.removeItem("tok");return family()}a.innerHTML=`<div class="note">${esc(e.message)}</div>`;return}
+ const keys=role==="admin"?Object.keys(TABS):[role];if(!keys.includes(tab))tab=keys[0];
+ const sel=tab==="inbox"?items.filter(m=>m.kind==="public"&&m.status==="pending"):tab==="approved"?items.filter(m=>m.kind==="public"&&m.status==="approved"):items.filter(m=>m.kind===tab);
+ let body="";
+ if(tab==="archive")body=`<div class="card"><h3>Download everything</h3><p>One zip file with every memory and letter (text and original photos and videos), sorted by folder. Keep copies somewhere safe.</p><button class="btn" id="dl">Download archive (.zip)</button><p class="meta" id="ds"></p></div><div class="card" style="margin-top:16px"><h3>QR code for printed cards</h3><p>Points to this website’s permanent address.</p><input type="text" id="qu" value="${esc(location.origin)}"><div id="qr"></div><div><button class="btn s" id="qs">Save QR image</button></div></div>`;
+ else body=sel.length?sel.map(m=>{const letter=m.kind!=="public"&&m.kind!=="family";const inner=`<p>${esc(m.text)}</p><div class="thumbs">${media(m.media,m.id,1)}</div><p class="meta">From ${esc(m.name||"a friend")} · ${when(m.at)}${m.opens?" · Open at: "+esc(m.opens):""}</p>${role==="admin"?`<div class="row">${m.kind==="public"?(m.status==="pending"?`<button class="btn s" data-a="approve" data-id="${m.id}">Approve and publish</button>`:`<button class="btn s o" data-a="unpublish" data-id="${m.id}">Unpublish</button>`):""}<button class="btn s o" data-a="delete" data-id="${m.id}">Delete</button></div>`:""}`;
+  return letter?`<details><summary>A letter from ${esc(m.name||"a friend")}${m.opens?` <small class="meta">· for ${esc(m.opens)}</small>`:""}</summary>${inner}</details>`:`<div class="mem"><div class="t">${inner}</div></div>`}).join(""):`<div class="note">Nothing here yet.</div>`;
+ a.innerHTML=`<h2 class="sec">Family</h2><p class="lead">${role==="admin"?"Review submissions and manage everything.":"Letters stay closed until you choose to open them."} <a href="#family" id="out">Sign out</a></p><div class="tabs">${keys.map(k=>`<button data-t="${k}" class="${tab===k?"on":""}">${esc(TABS[k]||KINDS[k][0])}</button>`).join("")}</div>${body}`;
+ $("#out").onclick=()=>{tok="";sessionStorage.removeItem("tok")};
+ a.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;family()});
+ a.querySelectorAll("[data-a]").forEach(b=>b.onclick=async()=>{if(b.dataset.a==="delete"&&!confirm("Delete this permanently, including its photos and videos?"))return;try{await api("/api/family",{method:"POST",body:JSON.stringify({action:b.dataset.a,id:b.dataset.id})});family()}catch(e){alert(e.message)}});
+ const qu=$("#qu");if(qu){const d=()=>{$("#qr").innerHTML="";new QRCode($("#qr"),{text:qu.value,width:220,height:220,correctLevel:QRCode.CorrectLevel.H})};d();qu.oninput=d;$("#qs").onclick=()=>{const c=$("#qr canvas");c.toBlob(b=>save(b,"memorial-qr.png"))}}
+ const dl=$("#dl");if(dl)dl.onclick=async()=>{dl.disabled=true;const z=new JSZip(),s=$("#ds");try{let n=0;for(const m of items){s.textContent=`Packing ${++n} of ${items.length}…`;const d=new Date(m.at).toISOString().slice(0,10),dir=z.folder(`${m.kind}/${d}_${(m.name||"anon").replace(/[^\w-]/g,"_")}_${m.id.slice(0,6)}`);
+  dir.file("message.txt",`From: ${m.name||""}\nDate: ${new Date(m.at).toISOString()}\nFor: ${KINDS[m.kind][0]}\nOpen at: ${m.opens||""}\nStatus: ${m.status}\n\n${m.text}\n`);
+  for(const x of m.media){const r=await fetch(murl(x,m.id,1));if(r.ok)dir.file(x.p.split("/").pop().replace(/-[A-Za-z0-9]{20,}(?=\.[^.]+$)/,""),await r.blob())}}
+  s.textContent="Compressing…";save(await z.generateAsync({type:"blob"}),`memorial-archive-${new Date().toISOString().slice(0,10)}.zip`);s.textContent="Done."}catch(e){s.textContent=e.message}dl.disabled=false}}
+function save(b,n){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});render();
+</script></body></html>
